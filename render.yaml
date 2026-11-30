@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: kiln-and-form-store
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.15.0
+    # Optional (paid plans): mount a persistent disk and set DATABASE_PATH=/var/data/kiln-and-form.sqlite
+    # disk:
+    #   name: kiln-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
